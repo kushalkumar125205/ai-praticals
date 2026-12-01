@@ -1,0 +1,50 @@
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+X = [
+    "Win a free prize now",
+    "Congratulations you won a lottery",
+    "Claim your free reward",
+    "Get free money today",
+    "Are you coming to college",
+    "Please submit your assignment",
+    "Let us meet tomorrow",
+    "Your class starts at 10 AM"
+]
+
+y = [
+    "Spam",
+    "Spam",
+    "Spam",
+    "Spam",
+    "Not Spam",
+    "Not Spam",
+    "Not Spam",
+    "Not Spam"
+]
+
+vectorizer = CountVectorizer()
+X_vectorized = vectorizer.fit_transform(X)
+
+model = MultinomialNB()
+model.fit(X_vectorized, y)
+
+messages = [
+    "You won a free prize",
+    "Please submit your assignment"
+]
+
+messages_vectorized = vectorizer.transform(messages)
+predictions = model.predict(messages_vectorized)
+
+for message, prediction in zip(messages, predictions):
+    print("Message:", message)
+    print("Prediction:", prediction)
+    print()
+
+  output::
+Message: You won a free prize
+Prediction: Spam
+
+Message: Please submit your assignment
+Prediction: Not Spam
