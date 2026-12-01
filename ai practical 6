@@ -1,0 +1,53 @@
+
+print("Hello! I am Python")
+print("Today we will build a cleaning Robot")
+
+room = ["D", "c", "D", "D", "c"]
+
+def show_room(room):
+    for spot in room:
+        if spot == "D":
+            print("dirty", end=" ")
+        else:
+            print("clean", end=" ")
+    print()
+
+def clean_spot(spot):
+    if spot == "D":
+        return "c"
+    else:
+        return "c"
+
+print("Before cleaning:")
+show_room(room)
+
+for i in range(len(room)):
+    room[i] = clean_spot(room[i])
+    print("After cleaning spot", i+1)
+    show_room(room)
+
+print("After all done!")
+
+OUTPUT :::
+Hello! I am Python
+Today we will build a cleaning Robot
+
+Before cleaning:
+dirty clean dirty dirty clean
+
+After cleaning spot 1
+clean clean dirty dirty clean
+
+After cleaning spot 2
+clean clean dirty dirty clean
+
+After cleaning spot 3
+clean clean clean dirty clean
+
+After cleaning spot 4
+clean clean clean clean clean
+
+After cleaning spot 5
+clean clean clean clean clean
+
+After all done!
