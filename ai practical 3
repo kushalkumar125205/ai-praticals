@@ -1,0 +1,92 @@
+
+print("Hello I am Treasure Hunt Robot!")
+print("Let us search the Treasure")
+
+map_rooms = {
+    "A": ["B", "C"],
+    "B": ["D"],
+    "C": ["D"],
+    "D": ["G"],
+    "G": []
+}
+
+def bfs(start, goal):
+    todo = [start]
+    visited = []
+
+    while todo:
+        room = todo.pop(0)
+
+        if room not in visited:
+            visited.append(room)
+
+            if room == goal:
+                return visited
+
+            for nxt in map_rooms[room]:
+                todo.append(nxt)
+
+    return visited
+
+
+def dfs(start, goal):
+    todo = [start]
+    visited = []
+
+    while todo:
+        room = todo.pop()
+
+        if room not in visited:
+            visited.append(room)
+
+            if room == goal:
+                return visited
+
+            for nxt in map_rooms[room]:
+                todo.append(nxt)
+
+    return visited
+
+
+print("BFS Order:", bfs("A", "G"))
+print("DFS Order:", dfs("A", "G"))
+
+door_cost = {
+    ("A", "B"): 1,
+    ("A", "C"): 1,
+    ("B", "D"): 1,
+    ("C", "D"): 5,
+    ("D", "G"): 1
+}
+
+path1 = ["A", "B", "D", "G"]
+path2 = ["A", "C", "D", "G"]
+
+def path_cost(path):
+    total = 0
+    for i in range(len(path)-1):
+        total += door_cost[(path[i], path[i+1])]
+    return total
+
+cost1 = path_cost(path1)
+cost2 = path_cost(path2)
+
+print("Path 1 Cost:", cost1)
+print("Path 2 Cost:", cost2)
+
+if cost1 < cost2:
+    print("Cheapest Path:", path1)
+else:
+    print("Cheapest Path:", path2)
+
+
+OUT PUT:::
+Hello I am Treasure Hunt Robot!
+Let us search the Treasure
+
+BFS Order: ['A', 'B', 'C', 'D', 'G']
+DFS Order: ['A', 'C', 'D', 'G']
+
+Path 1 Cost: 3
+Path 2 Cost: 7
+Cheapest Path: ['A', 'B', 'D', 'G']
