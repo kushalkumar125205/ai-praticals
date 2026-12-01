@@ -1,0 +1,71 @@
+# Step 1: Import k-NN
+from sklearn.neighbors import KNeighborsClassifier
+
+# Step 2: Create Training Data
+X_train = [
+    [1, 1],
+    [2, 2],
+    [3, 2],
+    [6, 5],
+    [7, 6],
+    [8, 7]
+]
+
+y_train = [
+    "Fail",
+    "Fail",
+    "Fail",
+    "Pass",
+    "Pass",
+    "Pass"
+]
+
+# Step 3: Create and Train the Model
+model = KNeighborsClassifier(n_neighbors=3)
+
+model.fit(X_train, y_train)
+
+# Step 4: Create Test Dataset
+X_test = [
+    [2, 1],
+    [3, 3],
+    [6, 6],
+    [7, 5]
+]
+
+actual = [
+    "Fail",
+    "Fail",
+    "Pass",
+    "Pass"
+]
+
+# Step 5: Make Predictions
+
+OUTPUT:;
+Predictions: ['Fail' 'Fail' 'Pass' 'Pass']
+
+Actual: Fail | Predicted: Fail
+Actual: Fail | Predicted: Fail
+Actual: Pass | Predicted: Pass
+Actual: Pass | Predicted: Pass
+
+Accuracy: 1.0
+predicted = model.predict(X_test)
+
+print("Predictions:", predicted)
+
+# Step 6: Compare Actual and Predicted Results
+for i in range(len(actual)):
+    print("Actual:", actual[i], "| Predicted:", predicted[i])
+
+# Step 7: Calculate Accuracy
+correct = 0
+
+for i in range(len(actual)):
+    if actual[i] == predicted[i]:
+        correct = correct + 1
+
+accuracy = correct / len(actual)
+
+print("Accuracy:", accuracy)
