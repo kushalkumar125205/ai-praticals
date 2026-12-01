@@ -1,0 +1,63 @@
+
+def astar(start, goal, neighbours, heuristic):
+    frontier = [[heuristic(start), 0, start, [start]]]
+    visited = []
+
+    while frontier:
+        frontier.sort()
+        f, g, current, path = frontier.pop(0)
+
+        if current in visited:
+            continue
+
+        visited.append(current)
+
+        if current == goal:
+            return path
+
+        for next_node in neighbours(current):
+            if next_node not in visited:
+                new_g = g + 1
+                new_f = new_g + heuristic(next_node)
+                frontier.append([new_f, new_g, next_node, path + [next_node]])
+
+    return None
+
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B', 'G'],
+    'E': ['B', 'G'],
+    'F': ['C', 'G'],
+    'G': []
+}
+
+def neighbours(node):
+    return graph[node]
+
+def heuristic(node):
+    h = {'A': 3, 'B': 2, 'C': 2, 'D': 1, 'E': 1, 'F': 1, 'G': 0}
+    return h[node]
+
+start = 'A'
+goal = 'G'
+
+path = astar(start, goal, neighbours, heuristic)
+
+print("A* Algorithm")
+print("Start:", start)
+print("Goal:", goal)
+print("Shortest Path:", path)
+print("Path Length:", len(path) - 1)
+                                                                                                                                    
+
+
+OUTPUT :::
+
+A* Algorithm
+Start: A
+Goal: G
+Shortest Path: ['A', 'B', 'D', 'G']
+Path Length: 3
