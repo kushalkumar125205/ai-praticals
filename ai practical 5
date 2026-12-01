@@ -1,0 +1,36 @@
+
+def laptop(turn_on, internet_work, is_slow):
+
+    if turn_on == "no":
+        return "Check the charger and power cable."
+
+    elif internet_work == "no":
+        return "Check the WiFi and restart the router."
+
+    elif is_slow == "yes":
+        return "Close unused programs and restart the laptop."
+
+    else:
+        return "The system does not find a common problem."
+
+
+turn_on = input("Does laptop turn on? yes/no: ").lower()
+
+internet_work = input("Does internet work? yes/no: ").lower()
+
+is_slow = input("Is the laptop slow? yes/no: ").lower()
+
+advice = laptop(turn_on, internet_work, is_slow)
+
+print("\nExpert System Advice:")
+print(advice)
+
+
+
+ OUTPUT::
+Does laptop turn on? yes/no: yes
+Does internet work? yes/no: no
+Is the laptop slow? yes/no: no
+
+Expert System Advice:
+Check the WiFi and restart the router.
